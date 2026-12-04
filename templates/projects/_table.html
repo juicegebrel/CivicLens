@@ -8,7 +8,7 @@
       <th>Status</th>
       <th>Date</th>
       <th class="num">Amount (₱)</th>
-      {% if can_edit %}<th></th>{% endif %}
+      {% if can_edit or can_update %}<th></th>{% endif %}
     </tr>
   </thead>
   <tbody>
@@ -19,10 +19,10 @@
       <td><span class="badge s-{{ p.status }}">{{ p.get_status_display }}</span></td>
       <td>{{ p.project_date|date:"M d, Y" }}</td>
       <td class="num">{{ p.amount|floatformat:2|intcomma }}</td>
-      {% if can_edit %}<td><a href="{% url 'project_edit' p.code %}">Edit</a></td>{% endif %}
+      {% if can_edit or can_update %}<td>{% if can_edit %}<a href="{% url 'project_edit' p.code %}">Edit</a>{% endif %}{% if can_edit and can_update %} · {% endif %}{% if can_update %}<a href="{% url 'update_status' p.code %}?next={{ request.get_full_path|urlencode }}">Update status</a>{% endif %}</td>{% endif %}
     </tr>
   {% empty %}
-    <tr><td colspan="{% if can_edit %}6{% else %}5{% endif %}" class="empty">No projects match. Try a different status, barangay or keyword.</td></tr>
+    <tr><td colspan="{% if can_edit or can_update %}6{% else %}5{% endif %}" class="empty">No projects match. Try a different status, barangay or keyword.</td></tr>
   {% endfor %}
   </tbody>
 </table>

@@ -77,3 +77,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "my_projects"
 LOGOUT_REDIRECT_URL = "dashboard"
+
+# Coded registration key for city officials (not stored in the database).
+CITY_OFFICIAL_CODE = os.environ.get("CITY_OFFICIAL_CODE") or "CPDO-CITY-2026"

@@ -2,11 +2,12 @@
 {% block title %}Update status{% endblock %}
 {% block content %}
 <section class="narrow">
-  <p><a href="{{ project.get_absolute_url }}">Back to project</a></p>
+  <p><a href="{{ next|default:project.get_absolute_url }}">{% if next %}Back to projects{% else %}Back to project{% endif %}</a></p>
   <h1>Update status</h1>
   <p class="lead">{{ project.project_name }}<br><span class="muted">{{ project.code }}</span></p>
   <form method="post" class="stack">
     {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
     {{ form.non_field_errors }}
     {% for field in form %}
       <div class="field">

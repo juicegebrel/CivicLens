@@ -58,3 +58,30 @@ class ProjectScreenTests(TestCase):
         self.client.post(url, {"status": "completed"})
         self.p1.refresh_from_db()
         self.assertEqual(self.p1.status, "completed")
+
+    def test_city_official_can_update_all_projects_from_lists_and_next_redirect(self):
+        self.assertNotContains(self.client.get(reverse("project_list")), reverse("update_status", args=[self.p1.code]))
+        self.client.login(username="cpdo", password="pw12345!")
+
+        list_resp = self.client.get(reverse("project_list"))
+        self.assertContains(list_resp, reverse("update_status", args=[self.p1.code]))
+        self.assertContains(list_resp, reverse("update_status", args=[self.p2.code]))
+
+        my_resp = self.client.get(reverse("my_projects"))
+        self.assertContains(my_resp, reverse("update_status", args=[self.p1.code]))
+        self.assertContains(my_resp, reverse("update_status", args=[self.p2.code]))
+
+        r1 = self.client.post(
+            reverse("update_status", args=[self.p1.code]),
+            {"status": "in_process", "next": reverse("my_projects")},
+        )
+        self.assertRedirects(r1, reverse("my_projects"))
+        r2 = self.client.post(
+            reverse("update_status", args=[self.p2.code]),
+            {"status": "completed", "next": "https://evil.example.com/phish"},
+        )
+        self.assertRedirects(r2, self.p2.get_absolute_url())
+        self.p1.refresh_from_db()
+        self.p2.refresh_from_db()
+        self.assertEqual(self.p1.status, "in_process")
+        self.assertEqual(self.p2.status, "completed")

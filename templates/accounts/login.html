@@ -12,6 +12,6 @@
     <input type="hidden" name="next" value="{{ next }}">
     <button class="btn">Log in</button>
   </form>
-  <p class="muted">New here? <a href="{% url 'register' %}">Create an account</a></p>
+  <p class="muted">New here? <a href="{% url 'register' %}">Register as a barangay official</a> or <a href="{% url 'register_city' %}">Register as a city official</a></p>
 </section>
 {% endblock %}

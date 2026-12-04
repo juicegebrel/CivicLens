@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Register as a city official{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Register as a city official</h1>
+  <p class="lead">CPDO and city staff register with the city official code to review and update project statuses. You don’t need an account just to view project status.</p>
+  {% include "accounts/_register_form.html" %}
+  <p class="muted">Barangay representative? <a href="{% url 'register' %}">Register as a barangay official</a></p>
+  <p class="muted">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+</section>
+{% endblock %}

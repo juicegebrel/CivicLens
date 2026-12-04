@@ -15,6 +15,7 @@
     <p class="muted">{% for l in project.barangay_links.all %}{{ l.barangay.barangay_name }}{% if l.sitio %} ({{ l.sitio }}){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
     <p>Project date: {{ project.project_date|date:"M d, Y" }}</p>
     <a class="btn" href="{{ project.get_absolute_url }}">View full details</a>
+    {% if can_update %}<a class="btn" href="{% url 'update_status' project.code %}?next={{ request.get_full_path|urlencode }}">Update status</a>{% endif %}
   </div>
   {% elif searched %}
   <p class="notice error">No project has the code “{{ code }}”. Check for typos, or <a href="{% url 'project_list' %}">search by name or barangay</a>.</p>

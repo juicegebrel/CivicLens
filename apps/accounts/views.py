@@ -7,21 +7,41 @@ from django.shortcuts import redirect, render
 from apps.projects.models import BarangayProject, Project
 from apps.projects.services import status_summary
 
-from .forms import RegisterForm
+from .forms import CityOfficialRegisterForm, RegisterForm
 from .models import BarangayOfficial
 from .utils import is_city_official, user_barangay
 
 
-def register(request):
+def _register_official(request, form_class, template_name, success_message):
+    """Shared registration flow for barangay and city official forms."""
     if request.user.is_authenticated:
         return redirect("my_projects")
-    form = RegisterForm(request.POST or None)
+    form = form_class(request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.save()
         login(request, user)
-        messages.success(request, f"Welcome! You are registered as an official of Barangay {form.barangay}.")
+        msg = success_message(form) if callable(success_message) else success_message
+        messages.success(request, msg)
         return redirect("my_projects")
-    return render(request, "accounts/register.html", {"form": form})
+    return render(request, template_name, {"form": form})
+
+
+def register(request):
+    return _register_official(
+        request,
+        RegisterForm,
+        "accounts/register.html",
+        lambda form: f"Welcome! You are registered as an official of Barangay {form.barangay}.",
+    )
+
+
+def register_city(request):
+    return _register_official(
+        request,
+        CityOfficialRegisterForm,
+        "accounts/register_city.html",
+        "Welcome! You are registered as a city official.",
+    )
 
 def projects_of_official(user):
     """
@@ -40,17 +60,19 @@ def projects_of_official(user):
 @login_required
 def my_projects(request):
     barangay = user_barangay(request.user)
-    if barangay:
-        qs = projects_of_official(request.user)
-    elif is_city_official(request.user):
+    city_official = is_city_official(request.user)
+    if city_official:
         qs = Project.objects.all()
+    elif barangay:
+        qs = projects_of_official(request.user)
     else:
         qs = Project.objects.none()
     qs = qs.prefetch_related("barangay_links__barangay")
     return render(request, "accounts/my_projects.html", {
         "barangay": barangay,
-        "is_city_official": is_city_official(request.user),
+        "is_city_official": city_official,
         "projects": qs,
         "statuses": status_summary(qs),
         "can_edit": barangay is not None,
+        "can_update": city_official,
     })

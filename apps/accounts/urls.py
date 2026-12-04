@@ -8,4 +8,5 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("my-projects/", views.my_projects, name="my_projects"),
     path("register/", views.register, name="register"),
+    path("register/city/", views.register_city, name="register_city"),
 ]
