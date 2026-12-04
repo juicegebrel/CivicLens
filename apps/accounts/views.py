@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.db.models import Subquery
 from django.shortcuts import redirect, render
 
@@ -68,10 +69,12 @@ def my_projects(request):
     else:
         qs = Project.objects.none()
     qs = qs.prefetch_related("barangay_links__barangay")
+    page_obj = Paginator(qs, 10).get_page(request.GET.get("page")) if city_official else None
     return render(request, "accounts/my_projects.html", {
         "barangay": barangay,
         "is_city_official": city_official,
-        "projects": qs,
+        "projects": page_obj if page_obj is not None else qs,
+        "page_obj": page_obj,
         "statuses": status_summary(qs),
         "can_edit": barangay is not None,
         "can_update": city_official,

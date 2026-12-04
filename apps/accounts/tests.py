@@ -122,3 +122,19 @@ class MyProjectsTests(TestCase):
         self.assertCountEqual(list(r.context["projects"]), [self.mine, self.other])
         self.assertContains(r, reverse("update_status", args=[self.mine.code]))
         self.assertContains(r, reverse("update_status", args=[self.other.code]))
+
+    def test_city_official_my_projects_is_paginated(self):
+        for i in range(10):
+            make_project("Lahug", project_name=f"Extra project {i}")
+        self.client.login(username="cpdo", password="pw12345!")
+
+        r1 = self.client.get(reverse("my_projects"))
+        self.assertEqual(len(r1.context["projects"]), 10)
+        self.assertContains(r1, "Page 1 of 2")
+        self.assertContains(r1, 'href="?page=2"')
+        self.assertContains(r1, "Approved: 12")
+
+        r2 = self.client.get(reverse("my_projects"), {"page": 2})
+        self.assertEqual(len(r2.context["projects"]), 2)
+        self.assertContains(r2, "Page 2 of 2")
+        self.assertContains(r2, 'href="?page=1"')

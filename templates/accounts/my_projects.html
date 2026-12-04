@@ -1,5 +1,7 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}My projects{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/projects/projects.css' %}">{% endblock %}
 {% block content %}
 <h1>{% if barangay %}Projects of Barangay {{ barangay }}{% elif is_city_official %}All projects{% else %}My projects{% endif %}</h1>
 {% if not barangay and not is_city_official %}
@@ -10,4 +12,5 @@
   {% for s in statuses %}{% if s.count %}<li><a class="badge s-{{ s.key }}" href="{% url 'project_list' %}?status={{ s.key }}{% if barangay %}&barangay={{ barangay.pk }}{% endif %}">{{ s.label }}: {{ s.count }}</a></li>{% endif %}{% endfor %}
 </ul>
 {% include "projects/_table.html" %}
+{% include "projects/_pager.html" %}
 {% endblock %}
