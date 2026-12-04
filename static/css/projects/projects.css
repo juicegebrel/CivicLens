@@ -1,5 +1,6 @@
 .filters{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:12px;align-items:end;margin:12px 0}
 .pager{display:flex;gap:18px;justify-content:center;margin:20px 0}
+.pager a{color:var(--ink)}
 .detail-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .flag{color:var(--on_hold);font-weight:600;font-size:.9rem;margin-left:8px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}

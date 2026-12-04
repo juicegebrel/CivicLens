@@ -14,7 +14,7 @@ h2{font-size:1.15rem;margin:1.6rem 0 .8rem}
 .top .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
 nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-nav a{color:#e4ecee;text-decoration:none;font-weight:500} nav a:hover{text-decoration:underline}
+.top nav a{color:#e4ecee;text-decoration:none;font-weight:500} .top nav a:hover{text-decoration:underline}
 .inline{display:inline;margin:0}
 .linklike{background:none;border:0;color:#e4ecee;font:inherit;font-weight:500;cursor:pointer;padding:0}
 .linklike:hover{text-decoration:underline}
